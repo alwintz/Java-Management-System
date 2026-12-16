@@ -1,60 +1,24 @@
-package app.model;
+package app.model;                                         // Lives in the model package
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.Entity;                         // Marks the class as a database table
+import jakarta.persistence.Table;                          // Sets the table name
 
-@Entity
-@Table(name = "students")
-public class Students {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    private String firstName;
-    private String lastName;
-    private String email;
+@Entity                                                    // This class becomes a database table
+@Table(name = "students")                                  // Table name: students
+public class Students extends Person {                     // A student IS a Person → inherits id, names, email
 
     // Empty constructor, required by JPA
     public Students() {
     }
 
+    // Passes the data up to Person's constructor
     public Students(String firstName, String lastName, String email) {
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.email = email;
+        super(firstName, lastName, email);                 // super = call the parent (Person)
     }
 
-    // Getters
-    public Long getId() {
-        return id;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    // Setters
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
+    // Students' own version of the abstract method from Person
+    @Override
+    public String getRole() {
+        return "Student";
     }
 }
