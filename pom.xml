@@ -34,12 +34,17 @@
         </dependency>
     </dependencies>
 
-    <build>
-        <sourceDirectory>src</sourceDirectory>
-        <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
+    <build>                                                         <!-- Settings for building the project -->
+        <sourceDirectory>src</sourceDirectory>                      <!-- Our Java code is directly in src -->
+        <resources>                                                 <!-- Non-Java files the app needs at runtime -->
+            <resource>                                              <!-- One resource folder -->
+                <directory>resources</directory>                    <!-- The "resources" folder in the project root -->
+            </resource>
+        </resources>
+        <plugins>                                                   <!-- Extra build tools -->
+            <plugin>                                                <!-- Spring Boot's build tool -->
+                <groupId>org.springframework.boot</groupId>         <!-- Made by Spring -->
+                <artifactId>spring-boot-maven-plugin</artifactId>   <!-- Packages the app into one runnable .jar -->
             </plugin>
         </plugins>
     </build>
